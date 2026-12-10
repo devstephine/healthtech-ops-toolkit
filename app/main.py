@@ -9,6 +9,7 @@ from app.modules.system_diag import router as sys_router
 from app.modules.network_diag import router as net_router
 from app.modules.service_monitor import router as svc_router
 from app.modules.automation import router as auto_router
+from app.modules.security_checks import router as sec_router
 
 BASE = Path(__file__).resolve().parent
 app = FastAPI(title="HealthTech Ops Toolkit", version="0.1.0")
@@ -19,6 +20,7 @@ app.include_router(sys_router)
 app.include_router(net_router)
 app.include_router(svc_router)
 app.include_router(auto_router)
+app.include_router(sec_router)
 
 @app.get("/api/health")
 def health():

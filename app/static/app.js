@@ -30,7 +30,8 @@ document.body.addEventListener("click", async e => {
     }
     if (act === "service") show($("svc-out"), await call(`/api/diagnostics/service?name=${encodeURIComponent($("svc-name").value)}`));
     if (act === "automate") show($("auto-out"), await call("/api/automation/run", { method: "POST" }));
-  } catch (err) { alert(err.message); }
+        if (act === "security") show($("sec-out"), await call("/api/security"));
+    } catch (err) { alert(err.message); }
 });
 
 async function loadIncidents() {
