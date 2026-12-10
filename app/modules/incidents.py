@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from app.db import get_conn
@@ -45,7 +45,7 @@ def create_incident(payload: IncidentIn):
 def update_incident(incident_id: int, payload: IncidentUpdate):
     fields = {k: v for k, v in payload.model_dump().items() if v is not None}
     if not fields: raise HTTPException(400, "no fields to update")
-    fields["updated_at"] = datetime.utcnow().isoformat(timespec="seconds")
+    fields["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     sql = f"UPDATE incidents SET {', '.join(f'{k}=?' for k in fields)} WHERE id=?"
     with get_conn() as c:
         cur = c.execute(sql, (*fields.values(), incident_id))
