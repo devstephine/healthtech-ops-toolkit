@@ -1,9 +1,54 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>HealthTech Ops Toolkit</title>
-<link rel="stylesheet" href="/static/style.css"></head>
+<head>
+  <meta charset="utf-8">
+  <title>HealthTech Ops Toolkit</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
 <body>
   <h1>HealthTech Ops Toolkit</h1>
-  <p>Backend status: <span id="status">checking…</span></p>
+  <p>Backend: <span id="status">checking…</span></p>
+
+  <section>
+    <h2>System Diagnostics <button data-act="system">Run</button></h2>
+    <pre id="sys-out">—</pre>
+  </section>
+
+  <section>
+    <h2>Network Diagnostics</h2>
+    <input id="dns-host" placeholder="host (e.g. localhost)" value="localhost">
+    <button data-act="dns">DNS lookup</button>
+    <pre id="dns-out">—</pre>
+    <input id="tcp-host" placeholder="host" value="127.0.0.1">
+    <input id="tcp-port" type="number" placeholder="port" value="8000" min="1" max="65535">
+    <button data-act="tcp">TCP check</button>
+    <pre id="tcp-out">—</pre>
+  </section>
+
+  <section>
+    <h2>Service Check</h2>
+    <input id="svc-name" placeholder="service name (e.g. Spooler)" value="Spooler">
+    <button data-act="service">Check</button>
+    <pre id="svc-out">—</pre>
+  </section>
+
+  <section>
+    <h2>Incidents</h2>
+    <form id="inc-form">
+      <input id="inc-title" placeholder="title" required maxlength="200">
+      <select id="inc-sev">
+        <option>low</option><option>medium</option>
+        <option>high</option><option>critical</option>
+      </select>
+      <input id="inc-desc" placeholder="description (optional)">
+      <button type="submit">Create</button>
+    </form>
+    <table id="inc-table">
+      <thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Status</th><th>Created</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
   <script src="/static/app.js"></script>
-</body></html>
+</body>
+</html>
