@@ -1,3 +1,6 @@
+import socket
+from unittest.mock import patch
+
 def test_system(client):
     r = client.get("/api/diagnostics/system")
     assert r.status_code == 200
@@ -11,7 +14,10 @@ def test_dns_ok(client):
     assert r.status_code == 200
     assert r.json()["addresses"]
 
-def test_dns_bad(client):
+@patch("socket.getaddrinfo")
+def test_dns_bad(mock_getaddrinfo, client):
+    # Force a DNS resolution failure to ensure deterministic testing
+    mock_getaddrinfo.side_effect = socket.gaierror("Name or service not known")
     r = client.get("/api/diagnostics/dns?host=nonexistent.invalid.tld.xyz")
     assert r.status_code == 400
 
